@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>O'quv Markaz Boshqaruv Tizimi</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0f18;--bg2:#111827;--card:#1a2332;--card2:#1f2b3d;--border:#2d3a4d;--text:#e2e8f0;--text2:#94a3b8;--accent:#10b981;--accent2:#059669;--danger:#ef4444;--warning:#f59e0b;--info:#06b6d4;--shadow:0 8px 32px rgba(0,0,0,.4)}
+[data-theme="light"]{--bg:#dfe3e8;--bg2:#c9ced6;--card:#f0f2f5;--card2:#e4e7ec;--border:#a0a8b4;--text:#1a202c;--text2:#4a5568;--accent:#059669;--accent2:#047857;--shadow:0 8px 32px rgba(0,0,0,.15)}
+[data-theme="light-light"]{--bg:#ffffff;--bg2:#f8fafc;--card:#ffffff;--card2:#f1f5f9;--border:#e2e8f0;--text:#0f172a;--text2:#64748b;--accent:#047857;--accent2:#065f46;--shadow:0 8px 32px rgba(0,0,0,.08)}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Nunito',sans-serif}
+body{background:var(--bg);color:var(--text);min-height:100vh;transition:all .3s}
+button, [tabindex="0"], input, select { cursor: pointer; }
+::-webkit-scrollbar{width:6px}::-webkit-scrollbar-track{background:var(--bg2)}::-webkit-scrollbar-thumb{background:var(--accent);border-radius:3px}
+.sidebar{width:240px;min-height:100vh;background:var(--card);border-right:1px solid var(--border);position:fixed;left:0;top:0;z-index:40;transition:transform .3s}
+.main-c{margin-left:240px;min-height:100vh;transition:margin .3s}
+.nav-item{display:flex;align-items:center;gap:12px;padding:12px 20px;border-radius:10px;margin:4px 12px;transition:all .2s;color:var(--text2);font-weight:600;font-size:14px}
+.nav-item:hover,.nav-item.active{background:var(--accent);color:#fff;transform:translateX(4px)}
+.nav-item i{width:20px;text-align:center;font-size:16px}
+.stat-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:24px;transition:all .3s;position:relative;overflow:hidden}
+.stat-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.stat-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:var(--accent)}
+.btn{padding:10px 20px;border-radius:10px;border:none;font-weight:700;font-size:14px;transition:all .2s;font-family:'Nunito',sans-serif}
+.btn:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,0,0,.2)}
+.btn-accent{background:var(--accent);color:#fff}.btn-danger{background:var(--danger);color:#fff}.btn-warning{background:var(--warning);color:#000}
+.btn-ghost{background:transparent;color:var(--text);border:1px solid var(--border)}
+.input-f{width:100%;padding:12px 16px;background:var(--bg2);border:1px solid var(--border);border-radius:10px;color:var(--text);font-size:14px;font-family:'Nunito',sans-serif;outline:none;transition:border .2s}
+.input-f:focus{border-color:var(--accent)}
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(6px);z-index:100;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .3s}
+.modal-overlay.show{opacity:1;pointer-events:all}
+.modal-box{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:32px;max-width:500px;width:90%;transform:scale(.9);transition:transform .3s}
+.modal-overlay.show .modal-box{transform:scale(1)}
+@keyframes floatN{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.float-anim{animation:floatN .6s ease-in-out infinite}
+@keyframes slideUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.slide-up{animation:slideUp .4s ease}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
+.pulse-anim{animation:pulse 2s ease-in-out infinite}
+.class-card{background:var(--card);border:2px solid var(--border);border-radius:16px;padding:20px;transition:all .3s}
+.class-card:hover{border-color:var(--accent);transform:translateY(-4px)}
+.toast{position:fixed;top:20px;right:20px;z-index:200;padding:16px 24px;border-radius:12px;color:#fff;font-weight:700;transform:translateX(120%);transition:transform .4s}
+.toast.show{transform:translateX(0)}
+.toast-success{background:var(--accent)}.toast-error{background:var(--danger)}
+.salary-banner{background:rgba(239,68,68,.15);border:1px solid rgba(239,68,68,.4);backdrop-filter:blur(10px);border-radius:12px;padding:16px 20px}
+.dock-item{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;transition:all .2s;border:2px solid var(--border);background:var(--card2);color:var(--text2);font-size:16px}
+.dock-item:hover,.dock-item.active{background:var(--accent);color:#fff;border-color:var(--accent);transform:scale(1.15)}
+.page{display:none}.page.active{display:block}
+.schedule-cell{border:1px solid var(--border);padding:8px;min-height:60px;font-size:12px;transition:all .2s}
+.schedule-cell:hover{background:var(--card2)}
+.cancelled{background:rgba(239,68,68,.15)!important;text-decoration:line-through}
+@media(max-width:768px){.sidebar{transform:translateX(-240px)}.sidebar.show-m{transform:translateX(0)}.main-c{margin-left:0!important}}
+.pass-wrap{position:relative}
+.pass-wrap .input-f{padding-right:48px}
+.pass-toggle{position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--text2);font-size:16px;padding:4px 8px;transition:color .2s;z-index:2; cursor: pointer;}
+.pass-toggle:hover{color:var(--accent)}
+.login-bg{position:fixed;inset:0;z-index:0;overflow:hidden}
+.login-bg .orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:.3;animation:orbFloat 8s ease-in-out infinite}
+.login-bg .orb:nth-child(1){width:300px;height:300px;background:var(--accent);top:-50px;left:-50px}
+.login-bg .orb:nth-child(2){width:250px;height:250px;background:var(--info);bottom:-30px;right:-30px;animation-delay:2s}
+.login-bg .orb:nth-child(3){width:200px;height:200px;background:var(--warning);top:50%;left:60%;animation-delay:4s}
+@keyframes orbFloat{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(30px,-20px) scale(1.1)}66%{transform:translate(-20px,30px) scale(.9)}}
+.login-card{position:relative;z-index:1}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-10px)}40%{transform:translateX(10px)}60%{transform:translateX(-10px)}80%{transform:translateX(10px)}}
+.shake-anim{animation:shake .5s ease}
+@keyframes slideRight{from{opacity:0;transform:translateX(-20px)}to{opacity:1;transform:translateX(0)}}
+.slide-right{animation:slideRight .3s ease}
+.notif-bell{position:relative;font-size:24px;color:var(--text2);transition:color .2s; cursor: pointer;}
+.notif-bell:hover{color:var(--accent)}
+.notif-count{position:absolute;top:-8px;right:-10px;background:var(--danger);color:#fff;font-size:10px;font-weight:800;min-width:18px;height:18px;border-radius:9px;display:flex;align-items:center;justify-content:center;padding:0 4px}
+.notif-panel{position:absolute;top:50px;right:0;width:340px;max-height:400px;overflow-y:auto;background:var(--card);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow);z-index:50;display:none}
+.notif-panel.show{display:block}
+.notif-item{padding:12px 16px;border-bottom:1px solid var(--border);display:flex;gap:10px;align-items:flex-start;transition:background .2s}
+.notif-item:hover{background:var(--card2)}
+.notif-item:last-child{border-bottom:none}
+@keyframes bellRing{0%{transform:rotate(0)}10%{transform:rotate(15deg)}20%{transform:rotate(-15deg)}30%{transform:rotate(10deg)}40%{transform:rotate(-10deg)}50%{transform:rotate(0)}}
+.bell-ring{animation:bellRing .6s ease}
+.nav-focus{outline:2px solid var(--accent);outline-offset:-2px;border-radius:10px}
+</style>
+</head>
+<body>
+<div id="toast" class="toast"></div>
+
+<!-- LOGIN EKRANI -->
+<div id="loginScreen" class="min-h-screen flex items-center justify-center">
+  <div class="login-bg"><div class="orb"></div><div class="orb"></div><div class="orb"></div></div>
+  <div id="loginSetup" class="login-card modal-box" style="max-width:440px">
+    <div class="text-center mb-6">
+      <div class="w-20 h-20 rounded-2xl mx-auto mb-4 flex items-center justify-center text-3xl" style="background:var(--accent);color:#fff;transform:rotate(-8deg)"><i class="fa-solid fa-graduation-cap"></i></div>
+      <h1 class="text-2xl font-black" style="color:var(--accent)">O'quv Markaz</h1>
+      <p class="text-sm mt-1" style="color:var(--text2)">Tizimni birinchi marta sozlash</p>
+    </div>
+    <div class="mb-4"><label class="block text-sm font-bold mb-2" style="color:var(--text2)"><i class="fa-solid fa-user mr-1"></i>Ism</label><input id="setupName" class="input-f" placeholder="Ismingiz"></div>
+    <div class="mb-4"><label class="block text-sm font-bold mb-2" style="color:var(--text2)"><i class="fa-solid fa-users mr-1"></i>Familiya</label><input id="setupFamily" class="input-f" placeholder="Familiyangiz"></div>
+    <div class="mb-4">
+      <label class="block text-sm font-bold mb-2" style="color:var(--text2)"><i class="fa-solid fa-lock mr-1"></i>Parol</label>
+      <div class="pass-wrap"><input id="setupPass" type="password" class="input-f" placeholder="123456789" maxlength="8"><button type="button" class="pass-toggle" onclick="togglePassField('setupPass',this)"><i class="fa-solid fa-eye"></i></button></div>
+      <div class="mt-2 text-xs font-bold" style="color:var(--danger)"><i class="fa-solid fa-triangle-exclamation mr-1"></i>!@#$%^&* maxsus belgilardan foydalaning</div>
+    </div>
+    <div class="mb-6"><label class="block text-sm font-bold mb-2" style="color:var(--text2)"><i class="fa-solid fa-calendar mr-1"></i>Yil</label><input id="setupYear" type="number" class="input-f" placeholder="2025"></div>
+    <button onclick="setupAccount()" class="btn btn-accent w-full text-lg py-3"><i class="fa-solid fa-check mr-2"></i>Saqlash va davom etish</button>
+  </div>
+
+  <div id="loginEnter" class="login-card modal-box" style="max-width:420px;display:none">
+    <div class="text-center mb-6">
+      <div class="w-20 h-20 rounded-2xl mx-auto mb-4 flex items-center justify-center text-3xl" style="background:var(--accent);color:#fff;transform:rotate(-8deg)"><i class="fa-solid fa-graduation-cap"></i></div>
+      <h1 class="text-2xl font-black" style="color:var(--accent)">O'quv Markaz</h1>
+      <p class="text-sm mt-1" style="color:var(--text2)" id="loginUserLabel"></p>
+    </div>
+    <div class="stat-card mb-6 text-center" style="background:var(--bg2)">
+      <div class="w-16 h-16 rounded-full mx-auto mb-3 flex items-center justify-center text-2xl font-black" style="background:var(--accent);color:#fff" id="loginAvatar"></div>
+      <div class="text-lg font-black" id="loginCardName"></div>
+      <div class="text-sm" style="color:var(--text2)" id="loginCardFamily"></div>
+      <div class="text-xs mt-1" style="color:var(--text2)" id="loginCardYear"></div>
+    </div>
+    <div class="mb-2">
+      <label class="block text-sm font-bold mb-2" style="color:var(--text2)"><i class="fa-solid fa-key mr-1"></i>Parolni kiriting</label>
+      <div class="pass-wrap" id="loginPassWrap"><input id="loginPass" type="password" class="input-f text-center text-2xl tracking-widest" placeholder="••••••••" maxlength="8"><button type="button" class="pass-toggle" onclick="togglePassField('loginPass',this)"><i class="fa-solid fa-eye"></i></button></div>
+    </div>
+    <div id="loginError" class="text-center text-sm font-bold mb-3" style="color:var(--danger);display:none"><i class="fa-solid fa-circle-xmark mr-1"></i>Parol noto'g'ri</div>
+    <button onclick="loginAccount()" class="btn btn-accent w-full text-lg py-3" id="loginBtn"><i class="fa-solid fa-right-to-bracket mr-2"></i>Kirish</button>
+    <div class="text-center mt-4"><button class="text-sm font-bold bg-transparent border-none" style="color:var(--text2)" onclick="resetAccount()"><i class="fa-solid fa-rotate-left mr-1"></i>Qayta sozlash</button></div>
+  </div>
+</div>
+
+<!-- ASOSIY ILAVA -->
+<div id="mainApp" style="display:none">
+<aside id="sidebar" class="sidebar">
+  <div class="p-5 border-b" style="border-color:var(--border)"><h2 class="font-black text-lg" style="color:var(--accent)"><i class="fa-solid fa-graduation-cap mr-2"></i>Markaz</h2></div>
+  <nav class="py-4" id="navList">
+    <div class="nav-item active" data-page="dashboard" tabindex="0"><i class="fa-solid fa-gauge-high"></i><span>Dashboard</span></div>
+    <div class="nav-item" data-page="students" tabindex="0"><i class="fa-solid fa-user-graduate"></i><span>O'quvchilar</span></div>
+    <div class="nav-item" data-page="absence" tabindex="0"><i class="fa-solid fa-clipboard-user"></i><span>Yo'qlama</span></div>
+    <div class="nav-item" data-page="accounting" tabindex="0"><i class="fa-solid fa-calculator"></i><span>Buxgalteriya</span></div>
+    <div class="nav-item" data-page="classes" tabindex="0"><i class="fa-solid fa-school"></i><span>Sinflar</span></div>
+    <div class="nav-item" data-page="counter" tabindex="0"><i class="fa-solid fa-bolt"></i><span>Schyotchik</span></div>
+    <div class="nav-item" data-page="schedule" tabindex="0"><i class="fa-solid fa-calendar-days"></i><span>Raspisaniye</span></div>
+    <div class="nav-item" data-page="teachers" tabindex="0"><i class="fa-solid fa-chalkboard-user"></i><span>O'qituvchilar</span></div>
+    <div class="nav-item" data-page="settings" tabindex="0"><i class="fa-solid fa-gear"></i><span>Sozlamalar</span></div>
+  </nav>
+  <div class="absolute bottom-0 left-0 right-0 p-4 border-t flex items-center gap-3" style="border-color:var(--border)">
+    <div id="userAvatar" class="w-10 h-10 rounded-full flex items-center justify-center font-black text-sm" style="background:var(--accent);color:#fff"></div>
+    <div class="flex-1 min-w-0"><div class="text-sm font-bold truncate" id="sidebarUserName"></div><div class="text-xs truncate" style="color:var(--text2)" id="sidebarUserFamily"></div></div>
+    <div class="dock-item" style="width:32px;height:32px;font-size:12px" onclick="showIdentityCheck()" title="Sozlamalar" tabindex="0"><i class="fa-solid fa-gear"></i></div>
+  </div>
+</aside>
+
+<div class="main-c" id="mainContent">
+<div class="p-6">
+<button class="btn btn-ghost mb-4 md:hidden" onclick="toggleSidebar()" tabindex="0"><i class="fa-solid fa-bars"></i></button>
+
+<!-- PAGE 1: Dashboard -->
+<div id="page-dashboard" class="page active">
+<div class="flex items-center justify-between mb-6">
+<h1 class="text-3xl font-black">Dashboard</h1>
+<div class="flex items-center gap-4">
+<div style="position:relative">
+<div class="notif-bell" id="notifBell" onclick="toggleNotifPanel()" tabindex="0"><i class="fa-solid fa-bell"></i><span class="notif-count" id="notifCount" style="display:none">0</span></div>
+<div class="notif-panel" id="notifPanel"></div>
+</div>
+<div class="text-sm font-bold" style="color:var(--text2)">Markaz</div>
+</div>
+</div>
+<div id="salaryNotifArea" class="mb-6"></div>
+<div class="grid grid-cols-2 gap-4 mb-6">
+<div class="stat-card"><div class="text-sm font-bold mb-1" style="color:var(--text2)"><i class="fa-solid fa-wallet mr-1"></i>Kassa</div><div class="text-2xl font-black" id="dCashUZS">0 UZS</div><div class="text-lg font-bold" style="color:var(--accent)" id="dCashUSD">$0</div></div>
+<div class="stat-card"><div class="text-sm font-bold mb-1" style="color:var(--text2)"><i class="fa-solid fa-school mr-1"></i>Sinflar</div><div class="text-5xl font-black" style="color:var(--accent)" id="dClasses">0</div></div>
+</div>
+<div class="grid grid-cols-2 sm:grid-cols-3 gap-4 mb-6">
+<div class="stat-card"><div class="text-sm font-bold mb-1" style="color:var(--text2)"><i class="fa-solid fa-chalkboard-user mr-1"></i>O'qituvchilar</div><div class="text-3xl font-black" id="dTeachers">0</div></div>
+<div class="stat-card"><div class="text-sm font-bold mb-1" style="color:var(--text2)"><i class="fa-solid fa-user-tie mr-1"></i>Xodimlar</div><div class="text-3xl font-black" id="dStaff">0</div></div>
+<div class="stat-card"><div class="text-sm font-bold mb-1" style="color:var(--text2)"><i class="fa-solid fa-user-graduate mr-1"></i>O'quvchilar</div><div class="text-3xl font-black" id="dStudents">0</div></div>
+</div>
+<div class="grid grid-cols-2 gap-4 mb-6">
+<div class="stat-card"><div class="text-sm font-bold mb-2" style="color:var(--text2)"><i class="fa-solid fa-arrow-trend-down mr-1" style="color:var(--danger)"></i>Chiqimlar</div><div id="dExpenses" class="text-xl font-black" style="color:var(--danger)">0 UZS</div><div id="dExpensesUSD" class="text-sm" style="color:var(--text2)">$0</div></div>
+<div class="stat-card"><div class="text-sm font-bold mb-2" style="color:var(--text2)"><i class="fa-solid fa-circle-check mr-1" style="color:var(--accent)"></i>To'langan</div><div id="dPaid" class="text-xl font-black" style="color:var(--accent)">0 UZS</div><div id="dPaidUSD" class="text-sm" style="color:var(--text2)">$0</div></div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="stat-card"><div class="text-sm font-bold mb-2" style="color:var(--text2)"><i class="fa-solid fa-circle-xmark mr-1" style="color:var(--danger)"></i>To'lanmagan</div><div id="dUnpaid" class="text-xl font-black" style="color:var(--danger)">0 UZS</div><div id="dUnpaidUSD" class="text-sm" style="color:var(--text2)">$0</div><div class="text-sm mt-1" style="color:var(--text2)">Soni: <span id="dUnpaidCount">0</span></div></div>
+<div class="stat-card"><div class="text-sm font-bold mb-2" style="color:var(--text2)"><i class="fa-solid fa-circle-check mr-1" style="color:var(--accent)"></i>To'laganlar</div><div class="text-sm mt-1" style="color:var(--text2)">Soni: <span id="dPaidCount">0</span></div></div>
+</div>
+<div id="salaryBannerArea" class="mt-6"></div>
+</div>
+
+<!-- PAGE 2: O'quvchilar -->
+<div id="page-students" class="page">
+<div class="flex items-center justify-between mb-6"><h1 class="text-3xl font-black">O'quvchilar</h1><button class="btn btn-accent" onclick="showAddStudent()" tabindex="0"><i class="fa-solid fa-plus mr-2"></i>O'quvchi qo'shish</button></div>
+<div class="stat-card mb-6"><div class="text-sm font-bold mb-2" style="color:var(--text2)"><i class="fa-solid fa-bolt mr-1"></i>Tezkor to'lov (ID bo'yicha)</div><div class="flex gap-3"><input id="quickPayId" class="input-f" style="max-width:200px" placeholder="ID kiriting (misol: 45)"><button class="btn btn-accent" onclick="quickPayment()" tabindex="0"><i class="fa-solid fa-money-bill"></i> To'lash</button></div></div>
+<div id="payNotification" style="display:none" class="float-anim stat-card mb-6 text-center"></div>
+<div id="priceTemplateArea" class="stat-card mb-6" style="display:none"><div class="flex items-center gap-3"><span class="text-sm font-bold" style="color:var(--text2)">Narx shabloni:</span><span id="priceTemplateVal" class="text-xl font-black" style="color:var(--accent)"></span><button class="btn btn-ghost text-sm" onclick="applyTemplateToAll()" tabindex="0"><i class="fa-solid fa-copy mr-1"></i>Barchasiga</button><button class="btn btn-ghost text-sm" onclick="clearTemplate()" tabindex="0"><i class="fa-solid fa-xmark"></i></button></div></div>
+<div id="studentsList"></div>
+</div>
+
+<!-- PAGE 3: Yo'qlama -->
+<div id="page-absence" class="page">
+<h1 class="text-3xl font-black mb-6">Yo'qlama tizimi</h1>
+<div class="grid grid-cols-3 gap-4 mb-6">
+<div class="stat-card"><div class="text-sm font-bold mb-1" style="color:var(--text2)">Bugun kelmagan</div><div class="text-3xl font-black" style="color:var(--danger)" id="aTodayCount">0</div></div>
+<div class="stat-card"><div class="text-sm font-bold mb-1" style="color:var(--text2)">Umumiy</div><div class="text-3xl font-black" id="aTotalCount">0</div></div>
+<div class="stat-card flex items-center justify-center"><button class="btn btn-danger" onclick="showAddAbsence()" tabindex="0"><i class="fa-solid fa-plus mr-2"></i>Yo'qlama qo'shish</button></div>
+</div>
+<h3 class="text-lg font-bold mb-3" style="color:var(--text2)"><i class="fa-solid fa-calendar-day mr-1"></i>Bugun</h3>
+<div id="absenceTodayList" class="grid gap-3 mb-6"></div>
+<h3 class="text-lg font-bold mb-3" style="color:var(--text2)"><i class="fa-solid fa-list mr-1"></i>Umumiy</h3>
+<div id="absenceTotalList" class="grid gap-3"></div>
+</div>
+
+<!-- PAGE 4: Buxgalteriya -->
+<div id="page-accounting" class="page">
+<h1 class="text-3xl font-black mb-6">Buxgalteriya</h1>
+<div class="grid grid-cols-2 gap-4 mb-6">
+<div class="stat-card"><div class="text-sm font-bold mb-1" style="color:var(--text2)"><i class="fa-solid fa-circle-check mr-1" style="color:var(--accent)"></i>To'langanlar</div><div id="accPaid" class="text-2xl font-black" style="color:var(--accent)">0 UZS</div><div id="accPaidUSD" class="text-sm" style="color:var(--text2)">$0</div><div class="text-sm mt-1" style="color:var(--text2)">Soni: <span id="accPaidCount">0</span></div></div>
+<div class="stat-card"><div class="text-sm font-bold mb-1" style="color:var(--text2)"><i class="fa-solid fa-circle-xmark mr-1" style="color:var(--danger)"></i>To'lanmaganlar</div><div id="accUnpaid" class="text-2xl font-black" style="color:var(--danger)">0 UZS</div><div id="accUnpaidUSD" class="text-sm" style="color:var(--text2)">$0</div><div class="text-sm mt-1" style="color:var(--text2)">Soni: <span id="accUnpaidCount">0</span></div></div>
+</div>
+<h3 class="text-lg font-bold mb-3" style="color:var(--text2)"><i class="fa-solid fa-calendar-day mr-1"></i>Bugun to'langanlar</h3>
+<div id="accTodayList" class="grid gap-3 mb-6"></div>
+<h3 class="text-lg font-bold mb-3" style="color:var(--text2)"><i class="fa-solid fa-list mr-1"></i>Umumiy to'langanlar</h3>
+<div id="accAllList" class="grid gap-3"></div>
+</div>
+
+<!-- PAGE 5: Sinflar -->
+<div id="page-classes" class="page">
+<div class="flex items-center justify-between mb-6"><h1 class="text-3xl font-black">Sinflar</h1><button class="btn btn-accent" onclick="showAddClass()" tabindex="0"><i class="fa-solid fa-plus mr-2"></i>Sinf qo'shish</button></div>
+<div class="grid grid-cols-3 gap-4 mb-6">
+<div class="stat-card"><div class="text-sm font-bold mb-1" style="color:var(--text2)">Sinflar soni</div><div class="text-3xl font-black" style="color:var(--accent)" id="clCount">0</div></div>
+<div class="stat-card"><div class="text-sm font-bold mb-1" style="color:var(--text2)">O'quvchilar soni</div><div class="text-3xl font-black" id="clStudentCount">0</div></div>
+</div>
+<div id="classesGrid" class="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"></div>
+</div>
+
+<!-- PAGE 6: Schyotchik -->
+<div id="page-counter" class="page">
+<h1 class="text-3xl font-black mb-6">Schyotchik</h1>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<div>
+<div class="stat-card mb-4"><h3 class="font-bold mb-3"><i class="fa-solid fa-bolt mr-1"></i>Hisoblash</h3><div class="mb-3"><input id="counterInput" class="input-f" placeholder="svet" oninput="onCounterInput()"></div><div id="counterTypeDisplay" class="mb-3" style="display:none"></div><div id="counterCalc" style="display:none" class="stat-card mb-3"></div><button class="btn btn-accent w-full" onclick="processCounter()" tabindex="0"><i class="fa-solid fa-check mr-2"></i>Kassadan yechish</button></div>
+<div class="stat-card"><h3 class="font-bold mb-3"><i class="fa-solid fa-sliders mr-1"></i>Sozlamalar</h3>
+<div class="mb-3"><label class="text-sm font-bold block mb-1" style="color:var(--text2)">Suv (1 litr =)</label><div class="flex gap-2"><input id="rateWater" type="number" class="input-f" placeholder="0" onchange="saveCounterSettings()"><span class="flex items-center text-sm font-bold" style="color:var(--text2)">UZS</span></div></div>
+<div class="mb-3"><label class="text-sm font-bold block mb-1" style="color:var(--text2)">Svet (1 kv =)</label><div class="flex gap-2"><input id="rateElec" type="number" class="input-f" placeholder="0" onchange="saveCounterSettings()"><span class="flex items-center text-sm font-bold" style="color:var(--text2)">UZS</span></div></div>
+<div class="mb-3"><label class="flex items-center gap-2"><input type="checkbox" id="gasEnabled" onchange="saveCounterSettings()"><span class="text-sm font-bold" style="color:var(--text2)">Gazni yoqish</span></label></div>
+<div class="mb-3" id="gasSettings" style="display:none"><label class="flex items-center gap-2 mb-2"><input type="radio" name="gasUnit" value="kub" checked onchange="saveCounterSettings()"><span class="text-sm font-bold" style="color:var(--text2)">Kub</span></label><label class="flex items-center gap-2 mb-2"><input type="radio" name="gasUnit" value="litr" onchange="saveCounterSettings()"><span class="text-sm font-bold" style="color:var(--text2)">Litr</span></label><label class="text-sm font-bold block mb-1" style="color:var(--text2)">Gaz (1 <span id="gasUnitLabel">kub</span> =)</label><div class="flex gap-2"><input id="rateGas" type="number" class="input-f" placeholder="0" onchange="saveCounterSettings()"><span class="flex items-center text-sm font-bold" style="color:var(--text2)">UZS</span></div></div>
+</div></div>
+<div class="lg:col-span-2"><div class="stat-card mb-4"><h3 class="font-bold mb-3"><i class="fa-solid fa-receipt mr-1" style="color:var(--danger)"></i>So'nggi chiqimlar</h3><div id="counterExpenses" class="grid gap-2"></div></div><div class="stat-card"><h3 class="font-bold mb-3"><i class="fa-solid fa-archive mr-1"></i>Arxiv</h3><div id="counterArchive" class="grid gap-2 max-h-64 overflow-y-auto"></div></div></div>
+</div></div>
+
+<!-- PAGE 7: Raspisaniye -->
+<div id="page-schedule" class="page">
+<div class="flex items-center justify-between mb-6"><h1 class="text-3xl font-black">Raspisaniye</h1><button class="btn btn-accent" onclick="showAddSchedule()" tabindex="0"><i class="fa-solid fa-plus mr-2"></i>Dars qo'shish</button></div>
+<div class="overflow-x-auto"><table class="w-full" style="border-collapse:collapse"><thead><tr>
+<th class="p-3 text-left text-sm font-bold" style="background:var(--card);color:var(--text2);border:1px solid var(--border);min-width:80px">Soat</th>
+<th class="p-3 text-left text-sm font-bold" style="background:var(--card);color:var(--text2);border:1px solid var(--border)">Dushanba</th>
+<th class="p-3 text-left text-sm font-bold" style="background:var(--card);color:var(--text2);border:1px solid var(--border)">Seshanba</th>
+<th class="p-3 text-left text-sm font-bold" style="background:var(--card);color:var(--text2);border:1px solid var(--border)">Chorshanba</th>
+<th class="p-3 text-left text-sm font-bold" style="background:var(--card);color:var(--text2);border:1px solid var(--border)">Payshanba</th>
+<th class="p-3 text-left text-sm font-bold" style="background:var(--card);color:var(--text2);border:1px solid var(--border)">Juma</th>
+<th class="p-3 text-left text-sm font-bold" style="background:var(--card);color:var(--text2);border:1px solid var(--border)">Shanba</th>
+</tr></thead><tbody id="scheduleBody"></tbody></table></div>
+</div>
+
+<!-- PAGE 8: O'qituvchilar -->
+<div id="page-teachers" class="page">
+<div class="flex items-center justify-between mb-6"><h1 class="text-3xl font-black">O'qituvchilar</h1><button class="btn btn-accent" onclick="showAddTeacher()" tabindex="0"><i class="fa-solid fa-plus mr-2"></i>O'qituvchi qo'shish</button></div>
+<div id="teachersList" class="grid gap-4"></div>
+</div>
+
+<!-- PAGE 9: Sozlamalar -->
+<div id="page-settings" class="page">
+<h1 class="text-3xl font-black mb-6">Sozlamalar</h1>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+<div class="stat-card"><h3 class="font-bold mb-4"><i class="fa-solid fa-palette mr-2"></i>Mavzu</h3><div class="grid grid-cols-3 gap-3">
+<div class="p-4 rounded-xl border-2 text-center font-bold transition-all theme-opt" style="background:#0a0f18;color:#e2e8f0;border-color:var(--accent)" onclick="setTheme('dark',this)" tabindex="0">Qorong'i</div>
+<div class="p-4 rounded-xl border-2 text-center font-bold transition-all theme-opt" style="background:#dfe3e8;color:#1a202c;border-color:var(--border)" onclick="setTheme('light',this)" tabindex="0">Ochiq</div>
+<div class="p-4 rounded-xl border-2 text-center font-bold transition-all theme-opt" style="background:#ffffff;color:#0f172a;border-color:var(--border)" onclick="setTheme('light-light',this)" tabindex="0">Ochiq-2</div>
+</div></div>
+<div class="stat-card"><h3 class="font-bold mb-4"><i class="fa-solid fa-font mr-2"></i>Matn rangi</h3><div class="flex items-center gap-3"><input type="color" id="textColorPicker" value="#e2e8f0" onchange="setTextColor(this.value)" class="w-12 h-12 rounded border-0"><span class="font-bold" id="textColorLabel">#e2e8f0</span></div></div>
+<div class="stat-card"><h3 class="font-bold mb-4"><i class="fa-solid fa-money-bill mr-2"></i>Valyuta kursi</h3><div class="flex gap-2 items-center"><span class="font-bold">1 USD =</span><input id="usdRate" type="number" class="input-f" style="max-width:160px" onchange="saveRate()"><span class="font-bold">UZS</span></div></div>
+<div class="stat-card"><h3 class="font-bold mb-4"><i class="fa-solid fa-user-tie mr-2"></i>Xodimlar</h3><div class="mb-3"><input id="staffNameInput" class="input-f" placeholder="Xodim ismi"></div><div class="mb-3"><input id="staffPosInput" class="input-f" placeholder="Lavozimi"></div>
+<button class="btn btn-accent" onclick="addStaff()" tabindex="0"><i class="fa-solid fa-plus mr-2"></i>Qo'shish</button><div id="staffList" class="mt-4 grid gap-2"></div></div>
+</div></div>
+
+</div></div></div>
+
+<!-- MODALLAR -->
+<div id="addStudentModal" class="modal-overlay"><div class="modal-box"><h2 class="text-xl font-black mb-4"><i class="fa-solid fa-user-plus mr-2" style="color:var(--accent)"></i>O'quvchi qo'shish</h2>
+<div class="mb-3"><label class="text-sm font-bold block mb-1" style="color:var(--text2)">Ismi</label><input id="stuName" class="input-f" placeholder="O'quvchi ismi"></div>
+<div class="grid grid-cols-2 gap-3 mb-3"><div><label class="text-sm font-bold block mb-1" style="color:var(--text2)">Tug'ilgan yili</label><input id="stuYear" type="number" class="input-f" placeholder="2010"></div><div><label class="text-sm font-bold block mb-1" style="color:var(--text2)">Yoshi</label><input id="stuAge" type="number" class="input-f" placeholder="15"></div></div>
+<div class="mb-3"><label class="text-sm font-bold block mb-1" style="color:var(--text2)">Sinf</label><select id="stuClass" class="input-f"></select></div>
+<div class="mb-3"><label class="text-sm font-bold block mb-1" style="color:var(--text2)">Telefon</label><input id="stuPhone" class="input-f" placeholder="+998 90 123 45 67"></div>
+<div class="mb-3"><label class="text-sm font-bold block mb-1" style="color:var(--text2)">Ota/Ona ismi</label><input id="stuParent" class="input-f" placeholder="Ota yoki ona ismi"></div>
+<div class="mb-3"><label class="text-sm font-bold block mb-1" style="color:var(--text2)">Oylik narxi (UZS)</label><div class="flex gap-2"><input id="stuPrice" type="number" class="input-f" placeholder="0"><button class="btn btn-ghost" onclick="savePriceTemplate()" tabindex="0" title="Shablon">.</button></div></div>
+<div class="flex gap-3 mt-6"><button class="btn btn-ghost flex-1" onclick="closeAddStudent()" tabindex="0">Bekor qilish</button><button class="btn btn-accent flex-1" onclick="saveStudent()" tabindex="0">Qo'shish</button></div></div></div>
+
+<div id="addClassModal" class="modal-overlay"><div class="modal-box"><h2 class="text-xl font-black mb-4"><i class="fa-solid fa-school mr-2" style="color:var(--accent)"></i>Sinf qo'shish</h2>
+<div class="mb-3"><label class="text-sm font-bold block mb-1" style="color:var(--text2)">Sinf nomi</label><input id="clsName" class="input-f" placeholder="1A"></div>
+<div class="mb-3"><label class="text-sm font-bold block mb-1" style="color:var(--text2)">Qavati</label><input id="clsFloor" class="input-f" placeholder="1"></div>
+<div class="mb-3"><label class="text-sm font-bold block mb-1" style="color:var(--text2)">Kurator ismi</label><input id="clsCurator" class="input-f" placeholder="Kurator ismi"></div>
+<div class="flex gap-3 mt-6"><button class="btn btn-ghost flex-1" onclick="closeAddClass()" tabindex="0">Bekor qilish</button><button class="btn btn-accent flex-1" onclick="saveClass()" tabindex="0">Qo'shish</button></div></div></div>
+
+<div id="addAbsenceModal" class="modal-overlay"><div class="modal-box"><h2 class="text-xl font-black mb-4"><i class="fa-solid fa-clipboard-user mr-2" style="color:var(--danger)"></i>Yo'qlama qo'shish</h2>
+<div class="mb-3"><label class="text-sm font-bold block mb-1" style="color:var(--text2)">O'qituvchi</label><select id="absTeacher" class="input-f"></select></div>
+<div class="mb-3"><label class="text-sm font-bold block mb-1" style="color:var(--text2)">Sinf</label><select id="absClass" class="input-f"></select></div>
+<div class="mb-3"><label class="text-sm font-bold block mb-1" style="color:var(--text2)">Sababi</label><input id="absReason" class="input-f" placeholder="Sababi"></div>
+<div class="flex gap-3 mt-6"><button class="btn btn-ghost flex-1" onclick="closeAddAbsence()" tabindex="0">Bekor qilish</button><button class="btn btn-danger flex-1" onclick="saveAbsence()" tabindex="0">Qo'shish</button></div></div></div>
+
+<div id="addTeacherModal" class="modal-overlay"><div class="modal-box"><h2 class="text-xl font-black mb-4"><i class="fa-solid fa-chalkboard-user mr-2" style="color:var(--accent)"></i>O'qituvchi qo'shish</h2>
+<div class="mb-3"><label class="text-sm font-bold block mb-1" style="color:var(--text2)">Ismi</label><input id="tchName" class="input-f" placeholder="O'qituvchi ismi"></div>
+<div class="mb-3"><label class="text-sm font-bold block mb-1" style="color:var(--text2)">Yo'nalishi</label><input id="tchSpec" class="input-f" placeholder="Matematika"></div>
+<div class="grid grid-cols-2 gap-3 mb-3"><div><label class="text-sm font-bold block mb-1" style="color:var(--text2)">Yoshi</label><input id="tchAge" type="number" class="input-f" placeholder="30"></div><div><label class="text-sm font-bold block mb-1" style="color:var(--text2)">Tug'ilgan yili</label><input id="tchBirthYear" type="number" class="input-f" placeholder="1995"></div></div>
+<div class="mb-3"><label class="text-sm font-bold block mb-1" style="color:var(--text2)">Oylik (UZS)</label><input id="tchSalary" type="number" class="input-f" placeholder="3000000"></div>
+<div class="mb-3"><label class="text-sm font-bold block mb-1" style="color:var(--text2)">Oylik sanasi</label><input id="tchSalaryDate" type="date" class="input-f"></div>
+<div class="flex gap-3 mt-6"><button class="btn btn-ghost flex-1" onclick="closeAddTeacher()" tabindex="0">Bekor qilish</button><button class="btn btn-accent flex-1" onclick="saveTeacher()" tabindex="0">Qo'shish</button></div></div></div>
+
+<div id="addScheduleModal" class="modal-overlay"><div class="modal-box"><h2 class="text-xl font-black mb-4"><i class="fa-solid fa-calendar-plus mr-2" style="color:var(--accent)"></i>Dars qo'shish</h2>
+<div class="mb-3"><label class="text-sm font-bold block mb-1" style="color:var(--text2)">Fan</label><input id="schSubject" class="input-f" placeholder="Matematika"></div>
+<div class="mb-3"><label class="text-sm font-bold block mb-1" style="color:var(--text2)">O'qituvchi</label><select id="schTeacher" class="input-f"></select></div>
+<div class="mb-3"><label class="text-sm font-bold block mb-1" style="color:var(--text2)">Sinf</label><select id="schClass" class="input-f"></select></div>
+<div class="grid grid-cols-2 gap-3 mb-3"><div><label class="text-sm font-bold block mb-1" style="color:var(--text2)">Kun</label><select id="schDay" class="input-f"><option value="0">Dushanba</option><option value="1">Seshanba</option><option value="2">Chorshanba</option><option value="3">Payshanba</option><option value="4">Juma</option><option value="5">Shanba</option></select></div><div><label class="text-sm font-bold block mb-1" style="color:var(--text2)">Soat</label><select id="schHour" class="input-f"></select></div></div>
+<div class="grid grid-cols-2 gap-3 mb-3"><div><label class="text-sm font-bold block mb-1" style="color:var(--text2)">Daqiqalar</label><select id="schMinute" class="input-f"><option value="00">00</option><option value="05">05</option><option value="10">10</option><option value="15">15</option><option value="20">20</option><option value="25">25</option><option value="30">30</option><option value="35">35</option><option value="40">40</option><option value="45">45</option><option value="50">50</option><option value="55">55</option></select></div><div><label class="text-sm font-bold block mb-1" style="color:var(--text2)">Davomiyligi (daqiqada)</label><input id="schDuration" type="number" class="input-f" value="45" min="15" max="180"></div></div>
+<div class="mb-3"><label class="text-sm font-bold block mb-1" style="color:var(--text2)">Tanaffus (daqiqada)</label><input id="schBreak" type="number" class="input-f" value="5" min="0" max="30"></div>
+<div class="flex gap-3 mt-6"><button class="btn btn-ghost flex-1" onclick="closeAddSchedule()" tabindex="0">Bekor qilish</button><button class="btn btn-accent flex-1" onclick="saveSchedule()" tabindex="0">Qo'shish</button></div></div></div>
+
+<div id="editPriceModal" class="modal-overlay"><div class="modal-box"><h2 class="text-xl font-black mb-4"><i class="fa-solid fa-tag mr-2" style="color:var(--warning)"></i>Narxni o'zgartirish</h2>
+<div class="mb-3"><label class="text-sm font-bold" style="color:var(--text2)">O'quvchi: <span id="editPriceName"></span></label></div>
+<div class="mb-3"><label class="text-sm font-bold block mb-1" style="color:var(--text2)">Yangi narx (UZS)</label><div class="flex gap-2"><input id="editPriceVal" type="number" class="input-f" placeholder="0"><button class="btn btn-ghost" onclick="savePriceFromEdit()" tabindex="0">.</button></div></div>
+<div class="flex gap-3 mt-6"><button class="btn btn-ghost flex-1" onclick="closeEditPrice()" tabindex="0">Bekor qilish</button><button class="btn btn-accent flex-1" onclick="applyEditPrice()" tabindex="0">Saqlash</button></div></div></div>
+
+<div id="identityModal" class="modal-overlay"><div class="modal-box" style="max-width:360px;text-align:center">
+<div class="w-20 h-20 rounded-full mx-auto mb-4 flex items-center justify-center text-3xl font-black" style="background:var(--accent);color:#fff" id="identAvatar"></div>
+<h3 class="text-lg font-bold mb-1" id="identName"></h3>
+<p class="text-sm mb-6" style="color:var(--text2)">Bu senmisan?</p>
+<div class="flex gap-3"><button class="btn btn-ghost flex-1" onclick="closeIdentity()" tabindex="0">Yo'q, men emasman</button><button class="btn btn-accent flex-1" onclick="startChangePassword()" tabindex="0">Ha, menman</button></div></div></div>
+
+<div id="changePassModal" class="modal-overlay"><div class="modal-box" style="max-width:400px">
+<h2 class="text-xl font-black mb-4"><i class="fa-solid fa-lock mr-2" style="color:var(--warning)"></i>Parolni o'zgartirish</h2>
+<div class="mb-3"><label class="text-sm font-bold block mb-1" style="color:var(--text2)">Eski parol</label><div class="pass-wrap"><input id="oldPassInput" type="password" class="input-f" placeholder="••••••••" maxlength="8"><button type="button" class="pass-toggle" onclick="togglePassField('oldPassInput',this)" tabindex="0"><i class="fa-solid fa-eye"></i></button></div></div>
+<div class="mb-3"><label class="text-sm font-bold block mb-1" style="color:var(--text2)">Yilingiz</label><input id="passYearInput" type="number" class="input-f" placeholder="2025"></div>
+<div class="mb-3"><label class="text-sm font-bold block mb-1" style="color:var(--text2)">Yangi parol</label><div class="pass-wrap"><input id="newPassInput" type="password" class="input-f" placeholder="••••••••" maxlength="8" oninput="updatePassDots()"><button type="button" class="pass-toggle" onclick="togglePassField('newPassInput',this)" tabindex="0"><i class="fa-solid fa-eye"></i></button></div><div class="mt-2 text-center text-2xl tracking-[0.3em] font-bold" style="color:var(--accent)" id="passDots">•••• ••••</div></div>
+<div class="flex gap-3 mt-6"><button class="btn btn-ghost flex-1" onclick="closeChangePass()" tabindex="0">Bekor qilish</button><button class="btn btn-accent flex-1" onclick="applyChangePassword()" tabindex="0">Saqlash</button></div></div></div>
+
+<div id="logoutModal" class="modal-overlay"><div class="modal-box" style="max-width:360px;text-align:center">
+<div class="w-16 h-16 rounded-full mx-auto mb-4 flex items-center justify-center text-2xl" style="background:rgba(239,68,68,.15);color:var(--danger)"><i class="fa-solid fa-right-from-bracket"></i></div>
+<h3 class="text-lg font-bold mb-2">Tizimdan chiqish</h3>
+<p class="text-sm mb-6" style="color:var(--text2)">Haqiqatan ham chiqmoqchimisiz?</p>
+<div class="flex gap-3"><button class="btn btn-ghost flex-1" onclick="closeLogout()" tabindex="0">Bekor qilish</button><button class="btn btn-danger flex-1" onclick="doLogout()" tabindex="0">Chiqish</button></div></div></div>
+
+<div id="classDetailModal" class="modal-overlay"><div class="modal-box" style="max-width:900px;max-height:85vh;overflow-y:auto"><div class="flex items-center justify-between mb-4"><h2 class="text-xl font-black" id="classDetailTitle"></h2><button class="btn btn-ghost" onclick="closeClassDetail()" tabindex="0"><i class="fa-solid fa-xmark"></i></button></div><div id="classMonthlyInfo" class="grid grid-cols-2 gap-3 mb-4"></div><div id="classStudentsList"></div></div></div>
+
+<div id="studentScheduleModal" class="modal-overlay"><div class="modal-box" style="max-width:800px;max-height:85vh;overflow-y:auto"><div class="flex items-center justify-between mb-4"><h2 class="text-xl font-black" id="studentSchedTitle"></h2><button class="btn btn-ghost" onclick="closeStudentSched()" tabindex="0"><i class="fa-solid fa-xmark"></i></button></div><div class="flex gap-3 mb-4"><button class="btn btn-accent" id="schedDailyBtn" onclick="showStudentSched('daily')" tabindex="0">Kunlik jadval</button><button class="btn btn-ghost" id="schedWeeklyBtn" onclick="showStudentSched('weekly')" tabindex="0">Haftalik</button></div><div id="studentSchedContent"></div></div></div>
+
+<div id="salaryPayModal" class="modal-overlay"><div class="modal-box" style="max-width:500px"><div class="flex items-center justify-between mb-4"><h2 class="text-xl font-black"><i class="fa-solid fa-money-bill-wave mr-2" style="color:var(--accent)"></i>Oylik to'lash</h2><button class="btn btn-ghost" onclick="closeSalaryPay()" tabindex="0"><i class="fa-solid fa-xmark"></i></button></div><div id="salaryPayContent"></div></div></div>
+
+<script>
+const DAYS=['Dushanba','Seshanba','Chorshanba','Payshanba','Juma','Shanba'];
+const HOURS=[];for(let i=8;i<=18;i++)HOURS.push(i+':00');
+
+let D={user:{name:'',family:'',password:'',year:2025},isSetup:false,cash:{uzs:0,usd:0},rate:12600,theme:'dark',textColor:'',classes:[],students:[],teachers:[],staff:[],absences:[],payments:[],expenses:[],counterSettings:{waterRate:0,elecRate:0,gasRate:0,gasUnit:'kub',gasEnabled:false},counterReadings:[],schedules:[],priceTemplate:0,nextStuId:1,nextTchId:1,notifRead:[]};
+
+function togglePassField(id,btn){const inp=document.getElementById(id);const ico=btn.querySelector('i');if(inp.type==='password'){inp.type='text';ico.className='fa-solid fa-eye-slash';ico.style.color='var(--accent)';}else{inp.type='password';ico.className='fa-solid fa-eye';ico.style.color='';}}
+function save(){localStorage.setItem('eduData',JSON.stringify(D))}
+function load(){const s=localStorage.getItem('eduData');if(s){try{D=JSON.parse(s);if(!D.counterSettings)D.counterSettings={waterRate:0,elecRate:0,gasRate:0,gasUnit:'kub',gasEnabled:false};if(!D.counterReadings)D.counterReadings=[];if(!D.staff)D.staff=[];if(D.priceTemplate===undefined)D.priceTemplate=0;if(!D.nextStuId)D.nextStuId=1;if(!D.nextTchId)D.nextTchId=1;if(!D.notifRead)D.notifRead=[];}catch(e){}}}
+function toast(msg,type='success'){const t=document.getElementById('toast');t.textContent=msg;t.className='toast toast-'+type+' show';setTimeout(()=>t.classList.remove('show'),3000);}
+function fmtUZS(n){return Number(n||0).toLocaleString('uz-UZ')+' UZS'}
+function fmtUSD(n){return '$'+Number(n||0).toFixed(2)}
+function toUSD(u){return Number(u||0)/D.rate}
+function today(){return new Date().toISOString().split('T')[0]}
+function timeToMin(h,m){return parseInt(h)*60+parseInt(m||0);}
+function minToTime(m){const hh=Math.floor(m/60);const mm=m%60;return (hh<10?'0':'')+hh+':'+(mm<10?'0':'')+mm;}
+
+/* KLAVIATURA BOSHQARUVI */
+function getFocusable(){return Array.from(document.querySelectorAll('button:not([style*="display:none"]):not([style*="display: none"]), [tabindex="0"]:not([style*="display:none"]):not([style*="display: none"]), input:not([style*="display:none"]):not([style*="display: none"]), select:not([style*="display:none"]):not([style*="display: none"])')).filter(el=>{if(el.closest('.modal-overlay')&&!el.closest('.modal-overlay').classList.contains('show'))return false;if(el.offsetParent===null)return false;const r=el.getBoundingClientRect();return r.width>0&&r.height>0;});}
+function clearFocus(){document.querySelectorAll('.nav-focus').forEach(e=>e.classList.remove('nav-focus'));}
+function setFocus(el){clearFocus();if(el){el.classList.add('nav-focus');el.focus({preventScroll:true});el.scrollIntoView({block:'nearest',behavior:'smooth'});}}
+function navNext(dir){const f=getFocusable();if(!f.length)return;const act=document.activeElement;let idx=f.indexOf(act);if(idx===-1)idx=0;else idx+=dir;if(idx>=f.length)idx=0;if(idx<0)idx=f.length-1;setFocus(f[idx]);}
+function navAction(){const el=document.activeElement;if(!el)return;if(el.tagName==='BUTTON'||el.hasAttribute('tabindex')){el.click();}else if(el.tagName==='INPUT'||el.tagName==='SELECT'){el.focus();}}
+
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowDown'){e.preventDefault();navNext(1);}
+  else if(e.key==='ArrowUp'){e.preventDefault();navNext(-1);}
+  else if(e.key==='Enter'){
+    if(document.getElementById('loginScreen').style.display!=='none'){const setup=document.getElementById('loginSetup');if(setup.style.display!=='none'){setupAccount();}else{loginAccount();}return;}
+    if(document.activeElement===document.getElementById('quickPayId')){quickPayment();return;}
+    if(document.activeElement===document.getElementById('counterInput')){processCounter();return;}
+    navAction();
+  }
+  else if(e.key==='Escape'){
+    document.querySelectorAll('.modal-overlay.show').forEach(m=>{
+      if(m.id==='salaryPayModal')closeSalaryPay();else if(m.id==='classDetailModal')closeClassDetail();else if(m.id==='studentScheduleModal')closeStudentSched();else if(m.id==='identityModal')closeIdentity();else if(m.id==='changePassModal')closeChangePass();else if(m.id==='logoutModal')closeLogout();else if(m.id==='addStudentModal')closeAddStudent();else if(m.id==='addClassModal')closeAddClass();else if(m.id==='addAbsenceModal')closeAddAbsence();else if(m.id==='addTeacherModal')closeAddTeacher();else if(m.id==='addScheduleModal')closeAddSchedule();else if(m.id==='editPriceModal')closeEditPrice();
+      m.classList.remove('show');
+    });
+    const np=document.getElementById('notifPanel');if(np.classList.contains('show'))np.classList.remove('show');
+  }
+});
+
+/* NOTIFIKATSIYALAR */
+function getUnreadNotifs(){const td=today();let n=[];D.teachers.forEach(t=>{if(t.salaryDate&&!t.salaryPaid&&t.salaryDate===td){n.push({id:'sal_'+t.id,type:'salary',teacherId:t.id,text:'Oylik: '+t.name+' — '+fmtUZS(t.salary),time:today()});}});return n.filter(x=>!D.notifRead.includes(x.id));}
+function toggleNotifPanel(){const p=document.getElementById('notifPanel');if(p.classList.contains('show')){p.classList.remove('show');}else{renderNotifPanel();p.classList.add('show');}}
+function renderNotifPanel(){const un=getUnreadNotifs();const c=document.getElementById('notifCount');if(un.length>0){c.style.display='flex';c.textContent=un.length;}else{c.style.display='none';}const p=document.getElementById('notifPanel');if(!un.length){p.innerHTML='<div class="p-6 text-center" style="color:var(--text2)"><i class="fa-solid fa-bell-slash text-3xl mb-2"></i><p>Yangi xabar yo\'q</p></div>';return;}let h='';un.forEach(n=>{h+=`<div class="notif-item" onclick="handleNotifClick('${n.id}','${n.type}','${n.teacherId}')" tabindex="0"><div class="w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0" style="background:rgba(239,68,68,.15);color:var(--danger)"><i class="fa-solid fa-money-bill-wave"></i></div><div class="flex-1 min-w-0"><div class="font-bold text-sm">${n.text}</div><div class="text-xs" style="color:var(--text2)">${n.time}</div></div><button class="text-xs flex-shrink-0" style="color:var(--danger);background:none;border:none" onclick="event.stopPropagation();dismissNotif('${n.id}')" tabindex="0"><i class="fa-solid fa-xmark"></i></button></div>`;});p.innerHTML=h;}
+function handleNotifClick(id,type,tId){D.notifRead.push(id);save();document.getElementById('notifPanel').classList.remove('show');updateNotifBadge();if(type==='salary')openSalaryPayModal(tId);}
+function dismissNotif(id){D.notifRead.push(id);save();renderNotifPanel();updateNotifBadge();}
+function updateNotifBadge(){const un=getUnreadNotifs();const c=document.getElementById('notifCount');if(un.length>0){c.style.display='flex';c.textContent=un.length;const b=document.getElementById('notifBell');b.classList.remove('bell-ring');void b.offsetWidth;b.classList.add('bell-ring');}else{c.style.display='none';}}
+
+/* LOGIN */
+function initLogin(){load();if(!D.isSetup){document.getElementById('loginSetup').style.display='';document.getElementById('loginEnter').style.display='none';}else{document.getElementById('loginSetup').style.display='none';document.getElementById('loginEnter').style.display='';fillLoginCard();}}
+function fillLoginCard(){const u=D.user;const initials=(u.name[0]||'')+(u.family[0]||'');document.getElementById('loginAvatar').textContent=initials;document.getElementById('loginUserLabel').textContent='Xush kelibsiz, '+u.name+'!';document.getElementById('loginCardName').textContent=u.name;document.getElementById('loginCardFamily').textContent=u.family;document.getElementById('loginCardYear').textContent='Yil: '+u.year;document.getElementById('loginPass').value='';document.getElementById('loginPass').type='password';document.getElementById('loginError').style.display='none';const eyeBtn=document.querySelector('#loginPassWrap .pass-toggle i');if(eyeBtn){eyeBtn.className='fa-solid fa-eye';eyeBtn.style.color='';}}
+function setupAccount(){const n=document.getElementById('setupName').value.trim();const f=document.getElementById('setupFamily').value.trim();const p=document.getElementById('setupPass').value;const y=parseInt(document.getElementById('setupYear').value);if(!n||!f){toast('Ism va familiyani kiriting','error');return;}if(p.length<6){toast('Parol kamida 6 belgidan iborat bo\'lsin','error');return;}if(!y){toast('Yilni kiriting','error');return;}D.user={name:n,family:f,password:p,year:y};D.isSetup=true;save();toast('Muvaffaqiyatli saqlandi!');document.getElementById('loginSetup').style.display='none';document.getElementById('loginEnter').style.display='';fillLoginCard();}
+function loginAccount(){const p=document.getElementById('loginPass').value;if(p===D.user.password){document.getElementById('loginError').style.display='none';enterApp();}else{document.getElementById('loginError').style.display='';const wrap=document.getElementById('loginPassWrap');wrap.classList.remove('shake-anim');void wrap.offsetWidth;wrap.classList.add('shake-anim');document.getElementById('loginPass').value='';document.getElementById('loginPass').focus();}}
+function resetAccount(){if(confirm('Barcha ma\'lumotlar o\'chib ketadi. Davom etasizmi?')){localStorage.removeItem('eduData');location.reload();}}
+function enterApp(){document.getElementById('loginScreen').style.display='none';document.getElementById('mainApp').style.display='';applyTheme();applyTextColor();const u=D.user;document.getElementById('userAvatar').textContent=(u.name[0]||'')+(u.family[0]||'');document.getElementById('sidebarUserName').textContent=u.name;document.getElementById('sidebarUserFamily').textContent=u.family;document.getElementById('usdRate').value=D.rate;loadCounterSettings();renderAll();updateNotifBadge();}
+function showLogout(){document.getElementById('logoutModal').classList.add('show');}
+function closeLogout(){document.getElementById('logoutModal').classList.remove('show');}
+function doLogout(){closeLogout();document.getElementById('mainApp').style.display='none';document.getElementById('loginScreen').style.display='';document.getElementById('loginEnter').style.display='';fillLoginCard();}
+document.addEventListener('click',e=>{const p=document.getElementById('notifPanel');const b=document.getElementById('notifBell');if(p.classList.contains('show')&&!p.contains(e.target)&&!b.contains(e.target)){p.classList.remove('show');}});
+
+/* NAVIGATSIYA */
+document.querySelectorAll('.nav-item').forEach(item=>{item.addEventListener('click',()=>{document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));item.classList.add('active');document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById('page-'+item.dataset.page).classList.add('active');renderPage(item.dataset.page);if(window.innerWidth<768)toggleSidebar();});item.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();item.click();}});});
+function toggleSidebar(){document.getElementById('sidebar').classList.toggle('show-m')}
+function renderPage(p){if(p==='dashboard')renderDashboard();if(p==='students')renderStudents();if(p==='absence')renderAbsence();if(p==='accounting')renderAccounting();if(p==='classes')renderClasses();if(p==='counter')renderCounter();if(p==='schedule')renderSchedule();if(p==='teachers')renderTeachers();if(p==='settings')renderSettings();}
+function renderAll(){['dashboard','students','absence','accounting','classes','counter','schedule','teachers','settings'].forEach(renderPage);}
+
+/* 1. DASHBOARD */
+function renderDashboard(){
+  document.getElementById('dCashUZS').textContent=fmtUZS(D.cash.uzs);document.getElementById('dCashUSD').textContent=fmtUSD(toUSD(D.cash.uzs));
+  document.getElementById('dClasses').textContent=D.classes.length;document.getElementById('dTeachers').textContent=D.teachers.length;
+  document.getElementById('dStaff').textContent=D.staff.length;document.getElementById('dStudents').textContent=D.students.length;
+  const te=D.expenses.reduce((s,e)=>s+Number(e.amount),0);
+  document.getElementById('dExpenses').textContent=fmtUZS(te);document.getElementById('dExpensesUSD').textContent=fmtUSD(toUSD(te));
+  let ps=0,pc=0,us=0,uc=0;
+  D.students.forEach(s=>{if(s.price>0){if(s.paid>=s.price){ps+=s.paid;pc++;}else{us+=(s.price-s.paid);uc++;}}});
+  document.getElementById('dPaid').textContent=fmtUZS(ps);document.getElementById('dPaidUSD').textContent=fmtUSD(toUSD(ps));document.getElementById('dPaidCount').textContent=pc;
+  document.getElementById('dUnpaid').textContent=fmtUZS(us);document.getElementById('dUnpaidUSD').textContent=fmtUSD(toUSD(us));document.getElementById('dUnpaidCount').textContent=uc;
+  const td=today();let bh='';
+  D.teachers.forEach(t=>{if(t.salaryDate&&!t.salaryPaid&&t.salaryDate===td){bh+=`<div class="salary-banner mb-3 slide-right" id="salBanner_${t.id}"><div class="flex items-center gap-3"><i class="fa-solid fa-circle-exclamation text-2xl" style="color:var(--danger)"></i><div class="flex-1"><div class="font-black" style="color:var(--danger)">Oylik to'lansin!</div><div class="font-bold">${t.name} — ${t.specialty} — ${fmtUZS(t.salary)}</div></div><button class="btn btn-danger ml-auto" onclick="triggerSalaryPay('${t.id}')" tabindex="0">To'lash</button></div></div>`;}});
+  document.getElementById('salaryBannerArea').innerHTML=bh;
+}
+
+function triggerSalaryPay(id){const nId='sal_'+id;if(!D.notifRead.includes(nId))D.notifRead.push(nId);save();updateNotifBadge();renderDashboard();setTimeout(()=>{openSalaryPayModal(id);},700);}
+function openSalaryPayModal(id){const t=D.teachers.find(x=>x.id==id);if(!t)return;const stus=D.students.filter(s=>s.paid>0);let sh='';stus.forEach(s=>{sh+=`<div class="flex items-center gap-3 p-2 rounded-lg" style="background:var(--bg2)"><div class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold" style="background:var(--accent);color:#fff">${s.id}</div><div class="flex-1 min-w-0"><div class="font-bold text-sm truncate">${s.name}</div><div class="text-xs" style="color:var(--text2)">${s.className} — ${fmtUZS(s.paid)}</div></div></div>`;});
+document.getElementById('salaryPayContent').innerHTML=`<div class="stat-card mb-4 text-center"><div class="w-16 h-16 rounded-full mx-auto mb-3 flex items-center justify-center text-2xl font-black" style="background:var(--accent);color:#fff">${t.name[0]||''}</div><div class="text-xl font-black">${t.name}</div><div class="text-sm" style="color:var(--text2)">${t.specialty}</div><div class="text-2xl font-black mt-2" style="color:var(--accent)">${fmtUZS(t.salary)}</div></div><h3 class="font-bold mb-3" style="color:var(--text2)"><i class="fa-solid fa-user-graduate mr-1"></i>To'lagan o'quvchilar (${stus.length})</h3><div class="grid gap-2 max-h-48 overflow-y-auto mb-4">${sh||'<div class="text-sm text-center py-4" style="color:var(--text2)">Yo\'q</div>'}</div><div class="flex gap-3"><button class="btn btn-ghost flex-1" onclick="closeSalaryPay()" tabindex="0">Bekor qilish</button><button class="btn btn-accent flex-1" onclick="confirmSalaryPay('${t.id}')" tabindex="0"><i class="fa-solid fa-check mr-2"></i>To'lash</button></div>`;document.getElementById('salaryPayModal').classList.add('show');}
+function closeSalaryPay(){document.getElementById('salaryPayModal').classList.remove('show');}
+
+/* YAXSHILANGAN: Agar kassada 0 bo'lsa to'lov to'xtatilmaydi */
+function confirmSalaryPay(id){const t=D.teachers.find(x=>x.id==id);if(!t)return;
+  if(D.cash.uzs <= 0 || D.cash.uzs < t.salary){
+    toast("Diqqat: Kassada 0 summa pul yo'q, ammo to'lov qabul qilindi!", 'error');
+  }
+  D.cash.uzs-=t.salary;t.salaryPaid=true;t.salaryPaidDate=today();D.expenses.push({id:Date.now(),reason:'Oylik: '+t.name,amount:t.salary,date:today(),type:'salary',isToday:true});save();closeSalaryPay();renderDashboard();renderTeachers();toast("Oylik berildi: "+t.name);}
+
+
+/* 2. O'QUVCHILAR */
+function showAddStudent(){const sel=document.getElementById('stuClass');sel.innerHTML='';D.classes.forEach(c=>{const o=document.createElement('option');o.value=c.id;o.textContent=c.name;sel.appendChild(o);});document.getElementById('addStudentModal').classList.add('show');}
+function closeAddStudent(){document.getElementById('addStudentModal').classList.remove('show');['stuName','stuYear','stuAge','stuPhone','stuParent','stuPrice'].forEach(id=>document.getElementById(id).value='');}
+function saveStudent(){const name=document.getElementById('stuName').value.trim();const year=parseInt(document.getElementById('stuYear').value);const age=parseInt(document.getElementById('stuAge').value);const classId=document.getElementById('stuClass').value;const phone=document.getElementById('stuPhone').value.trim();const parent=document.getElementById('stuParent').value.trim();const price=parseInt(document.getElementById('stuPrice').value)||0;if(!name){toast('Ismni kiriting','error');return;}if(!classId){toast('Sinfni tanlang','error');return;}const cls=D.classes.find(c=>c.id===classId);D.students.push({id:D.nextStuId++,name,birthYear:year,age,classId,className:cls?cls.name:'',phone,parent,price,paid:0});save();closeAddStudent();renderStudents();toast('O\'quvchi qo\'shildi: '+name);}
+function renderStudents(){let h='';if(!D.students.length){h='<div class="stat-card text-center py-12"><i class="fa-solid fa-user-graduate text-5xl mb-4" style="color:var(--text2)"></i><p style="color:var(--text2)">O\'quvchilar yo\'q</p></div>';}else{h='<div class="grid gap-3">';D.students.forEach(s=>{const need=Math.max(0,s.price-s.paid);const full=s.price>0&&s.paid>=s.price;h+=`<div class="stat-card slide-up flex items-center gap-4" style="border-left:4px solid ${full?'var(--accent)':'var(--warning)'}"><div class="w-12 h-12 rounded-full flex items-center justify-center font-black text-sm" style="background:var(--card2);color:var(--accent)">${s.id}</div><div class="flex-1 min-w-0"><div class="font-bold truncate">${s.name} <span class="text-sm" style="color:var(--text2)">— ${s.className}</span></div><div class="text-sm" style="color:var(--text2)">${s.phone||''} ${s.parent?'| '+s.parent:''}</div></div><div class="text-right"><div class="font-bold ${need>0?'':'text-green-400'}">${fmtUZS(s.paid)}</div><div class="text-xs" style="color:var(--text2)">${fmtUSD(toUSD(s.paid))}</div>${need>0?`<div class="text-xs" style="color:var(--warning)">Qoldiq: ${fmtUZS(need)}</div>`:'<div class="text-xs" style="color:var(--accent)">To\'liq</div>'}</div><div class="flex gap-2">${s.price===0?`<button class="btn btn-warning text-xs" onclick="showEditPrice(${s.id})" tabindex="0"><i class="fa-solid fa-tag"></i></button>`:''}<button class="btn btn-danger text-xs" onclick="deleteStudent(${s.id})" tabindex="0"><i class="fa-solid fa-xmark"></i></button></div></div>`;});h+='</div>';}document.getElementById('studentsList').innerHTML=h;if(D.priceTemplate>0){document.getElementById('priceTemplateArea').style.display='';document.getElementById('priceTemplateVal').textContent=fmtUZS(D.priceTemplate);}else{document.getElementById('priceTemplateArea').style.display='none';}}
+function savePriceTemplate(){const v=parseInt(document.getElementById('stuPrice').value)||0;if(v>0){D.priceTemplate=v;save();toast('Shablon saqlandi');renderStudents();}}
+function applyTemplateToAll(){if(D.priceTemplate<=0)return;D.students.forEach(s=>{if(s.price===0)s.price=D.priceTemplate;});save();renderStudents();toast('Shablon qo\'llandi');}
+function clearTemplate(){D.priceTemplate=0;save();renderStudents();}
+function deleteStudent(id){D.students=D.students.filter(s=>s.id!==id);save();renderStudents();toast('O\'chirildi');}
+let editPriceStuId=null;
+function showEditPrice(id){editPriceStuId=id;const s=D.students.find(x=>x.id===id);if(!s)return;document.getElementById('editPriceName').textContent=s.name+' ('+s.className+')';document.getElementById('editPriceVal').value='';document.getElementById('editPriceModal').classList.add('show');}
+function closeEditPrice(){document.getElementById('editPriceModal').classList.remove('show');editPriceStuId=null;}
+function savePriceFromEdit(){const v=parseInt(document.getElementById('editPriceVal').value)||0;if(v>0){D.priceTemplate=v;save();toast('Shablon saqlandi');renderStudents();}}
+function applyEditPrice(){const v=parseInt(document.getElementById('editPriceVal').value)||0;if(v<=0){toast('Narxni kiriting','error');return;}const s=D.students.find(x=>x.id===editPriceStuId);if(s){s.price=v;save();closeEditPrice();renderStudents();toast('Narx o\'zgartirildi');}}
+function quickPayment(){const id=parseInt(document.getElementById('quickPayId').value);if(!id){toast('ID ni kiriting','error');return;}const s=D.students.find(x=>x.id===id);if(!s){toast('Topilmadi (ID: '+id+')','error');return;}if(s.price<=0){toast('Narx 0. Avval narxni belgilang.','error');showEditPrice(id);return;}const need=s.price-s.paid;if(need<=0){toast(s.name+' allaqachon to\'lagan','error');return;}s.paid+=need;D.cash.uzs+=need;D.payments.push({id:Date.now(),studentId:s.id,studentName:s.name,className:s.className,amount:need,date:today(),isToday:true});save();const notif=document.getElementById('payNotification');notif.style.display='';notif.style.borderColor='var(--accent)';notif.innerHTML=`<div class="text-sm" style="color:var(--text2)">To\'lov amalga oshirildi</div><div class="text-2xl font-black" style="color:var(--accent)">${s.name}</div><div class="font-bold">ID: ${s.id} | Sinf: ${s.className}</div><div class="text-xl font-black" style="color:var(--accent)">${fmtUZS(need)}</div><div class="text-sm" style="color:var(--text2)">${fmtUSD(toUSD(need))}</div>`;notif.classList.remove('float-anim');void notif.offsetWidth;notif.classList.add('float-anim');setTimeout(()=>{notif.style.display='none';},5000);document.getElementById('quickPayId').value='';renderStudents();toast('To\'lov: '+s.name+' — '+fmtUZS(need));}
+
+/* 3. YO'QLAMA */
+function showAddAbsence(){const ts=document.getElementById('absTeacher');ts.innerHTML='';D.teachers.forEach(t=>{const o=document.createElement('option');o.value=t.id;o.textContent=t.name+' ('+t.specialty+')';ts.appendChild(o);});const cs=document.getElementById('absClass');cs.innerHTML='';D.classes.forEach(c=>{const o=document.createElement('option');o.value=c.id;o.textContent=c.name;cs.appendChild(o);});document.getElementById('addAbsenceModal').classList.add('show');}
+function closeAddAbsence(){document.getElementById('addAbsenceModal').classList.remove('show');}
+function saveAbsence(){const tId=document.getElementById('absTeacher').value;const cId=document.getElementById('absClass').value;const reason=document.getElementById('absReason').value.trim();if(!tId||!cId){toast('Tanlang','error');return;}const t=D.teachers.find(x=>x.id==tId);const c=D.classes.find(x=>x.id==cId);const td=today();D.absences.push({id:Date.now(),teacherId:tId,teacherName:t?t.name:'',className:c?c.name:'',classId:cId,reason,date:td,isToday:true});D.schedules.forEach(sch=>{if(sch.teacherId==tId && sch.classId==cId && !sch.cancelled){sch.cancelled=true;sch.cancelledDate=td;sch.cancelledReason=reason;}});save();closeAddAbsence();renderAbsence();toast('Yo\'qlama qo\'shildi');}
+function renderAbsence(){const td=today();const ta=D.absences.filter(a=>a.date===td);const tla=D.absences.filter(a=>a.date!==td);document.getElementById('aTodayCount').textContent=ta.length;document.getElementById('aTotalCount').textContent=D.absences.length;let h1='';ta.forEach(a=>{h1+=`<div class="stat-card slide-up"><div class="flex items-center justify-between"><div><div class="font-bold" style="color:var(--danger)"><i class="fa-solid fa-user-xmark mr-2"></i>${a.teacherName}</div><div class="text-sm" style="color:var(--text2)">Sinf: ${a.className} | Sabab: ${a.reason||'—'}</div></div><button class="btn btn-ghost text-xs" onclick="removeAbsence(${a.id})" tabindex="0"><i class="fa-solid fa-xmark"></i></button></div></div>`;});document.getElementById('absenceTodayList').innerHTML=h1||'<div class="stat-card text-center py-6" style="color:var(--text2)">Bugun yo\'qlama yo\'q</div>';let h2='';tla.forEach(a=>{h2+=`<div class="stat-card"><div class="flex items-center justify-between"><div><div class="font-bold">${a.teacherName} <span class="text-sm" style="color:var(--text2)">— ${a.className}</span></div><div class="text-sm" style="color:var(--text2)">${a.date} | ${a.reason||''}</div></div><button class="btn btn-ghost text-xs" onclick="removeAbsence(${a.id})" tabindex="0"><i class="fa-solid fa-xmark"></i></button></div></div>`;});document.getElementById('absenceTotalList').innerHTML=h2||'<div class="stat-card text-center py-6" style="color:var(--text2)">Umumiy yo\'qlama yo\'q</div>';}
+function removeAbsence(id){D.absences=D.absences.filter(a=>a.id!==id);save();renderAbsence();toast('O\'chirildi');}
+
+/* 4. BUXTGALTERIYA */
+function renderAccounting(){let ps=0,pc=0,us=0,uc=0;D.students.forEach(s=>{if(s.price>0){if(s.paid>=s.price){ps+=s.paid;pc++;}else{us+=(s.price-s.paid);uc++;}}});document.getElementById('accPaid').textContent=fmtUZS(ps);document.getElementById('accPaidUSD').textContent=fmtUSD(toUSD(ps));document.getElementById('accPaidCount').textContent=pc;document.getElementById('accUnpaid').textContent=fmtUZS(us);document.getElementById('accUnpaidUSD').textContent=fmtUSD(toUSD(us));document.getElementById('accUnpaidCount').textContent=uc;const td=today();const tp=D.payments.filter(p=>p.date===td);let h1='';tp.forEach(p=>{h1+=`<div class="stat-card slide-up flex items-center justify-between"><div><div class="font-bold">${p.studentName} <span class="text-sm" style="color:var(--text2)">— ${p.className}</span></div><div class="text-sm" style="color:var(--text2)">ID: ${p.studentId}</div></div><div class="text-right"><div class="font-bold" style="color:var(--accent)">${fmtUZS(p.amount)}</div><div class="text-xs" style="color:var(--text2)">${fmtUSD(toUSD(p.amount))}</div></div></div>`;});document.getElementById('accTodayList').innerHTML=h1||'<div class="stat-card text-center py-6" style="color:var(--text2)">Bugun to\'lov yo\'q</div>';const ap=D.payments.filter(p=>p.date!==td);let h2='';ap.forEach(p=>{h2+=`<div class="stat-card flex items-center justify-between"><div><div class="font-bold">${p.studentName} <span class="text-sm" style="color:var(--text2)">— ${p.className}</span></div><div class="text-sm" style="color:var(--text2)">${p.date} | ID: ${p.studentId}</div></div><div class="text-right"><div class="font-bold" style="color:var(--accent)">${fmtUZS(p.amount)}</div><div class="text-xs" style="color:var(--text2)">${fmtUSD(toUSD(p.amount))}</div></div></div>`;});document.getElementById('accAllList').innerHTML=h2||'<div class="stat-card text-center py-6" style="color:var(--text2)">Umumiy to\'lov yo\'q</div>';}
+
+/* 5. SINFLAR */
+function showAddClass(){document.getElementById('addClassModal').classList.add('show');}
+function closeAddClass(){document.getElementById('addClassModal').classList.remove('show');['clsName','clsFloor','clsCurator'].forEach(id=>document.getElementById(id).value='');}
+function saveClass(){const name=document.getElementById('clsName').value.trim();const floor=document.getElementById('clsFloor').value.trim();const curator=document.getElementById('clsCurator').value.trim();if(!name){toast('Sinf nomini kiriting','error');return;}D.classes.push({id:'c_'+Date.now(),name,floor,curator});save();closeAddClass();renderClasses();toast('Sinf qo\'shildi: '+name);}
+function renderClasses(){document.getElementById('clCount').textContent=D.classes.length;document.getElementById('clStudentCount').textContent=D.students.length;let h='';D.classes.forEach(c=>{const sc=D.students.filter(s=>s.classId===c.id).length;const pc=D.students.filter(s=>s.classId===c.id&&s.price>0&&s.paid>=s.price).length;const uc=D.students.filter(s=>s.classId===c.id&&s.price>0&&s.paid<s.price).length;h+=`<div class="class-card" onclick="openClassDetail('${c.id}')"><div class="flex items-center justify-between mb-3"><div class="text-lg font-black">${c.name}</div><div class="flex gap-2 text-xs"><span style="color:var(--accent)"><i class="fa-solid fa-check"></i> ${pc}</span><span style="color:var(--danger)"><i class="fa-solid fa-xmark"></i> ${uc}</span></div></div><div class="text-sm mb-2" style="color:var(--text2)"><i class="fa-solid fa-user-tie mr-1"></i>${c.curator||'—'}</div><div class="text-sm" style="color:var(--text2)"><i class="fa-solid fa-users mr-1"></i>O'quvchilar: ${sc}</div><div class="text-xs mt-2" style="color:var(--text2)"><i class="fa-solid fa-layer-group mr-1"></i>Qavat: ${c.floor||'-'}</div><button class="btn btn-danger text-xs mt-3 w-full" onclick="event.stopPropagation();deleteClass('${c.id}')" tabindex="0"><i class="fa-solid fa-trash mr-1"></i>O'chirish</button></div>`;});document.getElementById('classesGrid').innerHTML=h||'<div class="stat-card text-center py-12 col-span-full"><i class="fa-solid fa-school text-5xl mb-4" style="color:var(--text2)"></i><p style="color:var(--text2)">Sinflar yo\'q</p></div>';}
+function deleteClass(id){D.classes=D.classes.filter(c=>c.id!==id);D.students=D.students.filter(s=>s.classId!==id);save();renderClasses();toast('O\'chirildi');}
+let currentClassId=null;
+function openClassDetail(id){currentClassId=id;const c=D.classes.find(x=>x.id===id);if(!c)return;document.getElementById('classDetailTitle').textContent=c.name+' sinfi';const stus=D.students.filter(s=>s.classId===id);const pStus=stus.filter(s=>s.price>0&&s.paid>=s.price);const uStus=stus.filter(s=>s.price>0&&s.paid<s.price);const pSum=pStus.reduce((a,s)=>a+s.paid,0);const uSum=uStus.reduce((a,s)=>a+(s.price-s.paid),0);document.getElementById('classMonthlyInfo').innerHTML=`<div class="stat-card"><div class="text-sm" style="color:var(--text2)">To'laganlar (${pStus.length})</div><div class="text-xl font-black" style="color:var(--accent)">${fmtUZS(pSum)}</div><div class="text-xs" style="color:var(--text2)">${fmtUSD(toUSD(pSum))}</div></div><div class="stat-card"><div class="text-sm" style="color:var(--text2)">To'lanmaganlar (${uStus.length})</div><div class="text-xl font-black" style="color:var(--danger)">${fmtUZS(uSum)}</div><div class="text-xs" style="color:var(--text2)">${fmtUSD(toUSD(uSum))}</div></div>`;let h='';stus.forEach(s=>{const need=Math.max(0,s.price-s.paid);h+=`<div class="stat-card flex items-center gap-3 mb-2"><div class="w-10 h-10 rounded-full flex items-center justify-center font-bold text-xs" style="background:var(--card2);color:var(--accent)">${s.id}</div><div class="flex-1 min-w-0"><div class="font-bold text-sm truncate">${s.name}</div><div class="text-xs" style="color:var(--text2)">${s.phone||''} | ${s.parent||''}</div></div><div class="text-right"><div class="font-bold text-sm ${need>0?'':'text-green-400'}">${fmtUZS(s.paid)}</div><div class="text-xs" style="color:var(--text2)">${fmtUSD(toUSD(s.paid))}</div></div><button class="btn btn-accent text-xs" onclick="openStudentSched(${s.id},'${c.name}')" tabindex="0"><i class="fa-solid fa-calendar"></i></button><button class="btn btn-danger text-xs" onclick="deleteStudentFromClass(${s.id})" tabindex="0"><i class="fa-solid fa-xmark"></i></button></div>`;});document.getElementById('classStudentsList').innerHTML=h||'<div class="text-center py-8" style="color:var(--text2)">O\'quvchilar yo\'q</div>';document.getElementById('classDetailModal').classList.add('show');}
+function closeClassDetail(){document.getElementById('classDetailModal').classList.remove('show');}
+function deleteStudentFromClass(id){D.students=D.students.filter(s=>s.id!==id);save();openClassDetail(currentClassId);renderClasses();toast('O\'chirildi');}
+let currentStuSchedId=null,currentStuSchedClassName='';
+function openStudentSched(sid,cn){currentStuSchedId=sid;currentStuSchedClassName=cn;const s=D.students.find(x=>x.id===sid);document.getElementById('studentSchedTitle').textContent=(s?s.name:'')+' — '+cn;showStudentSched('daily');document.getElementById('studentScheduleModal').classList.add('show');}
+function closeStudentSched(){document.getElementById('studentScheduleModal').classList.remove('show');}
+function showStudentSched(type){document.getElementById('schedDailyBtn').className=type==='daily'?'btn btn-accent':'btn btn-ghost';document.getElementById('schedWeeklyBtn').className=type==='weekly'?'btn btn-accent':'btn btn-ghost';const s=D.students.find(x=>x.id===currentStuSchedId);if(!s)return;const schs=D.schedules.filter(sc=>sc.classId===s.classId&&!sc.cancelled);if(type==='daily'){const di=new Date().getDay()-1;if(di<0||di>5){document.getElementById('studentSchedContent').innerHTML='<div class="text-center py-8" style="color:var(--text2)">Dars kuni emas</div>';return;}const ds=schs.filter(sc=>sc.day===di);let h='';ds.forEach(sc=>{h+=`<div class="stat-card mb-2 flex items-center gap-3"><div class="font-black" style="color:var(--accent)">${minToTime(sc.startMin)}</div><div class="flex-1"><div class="font-bold">${sc.subject}</div><div class="text-sm" style="color:var(--text2)">${sc.teacherName} | ${sc.duration} daq</div></div></div>`;});document.getElementById('studentSchedContent').innerHTML=h||'<div class="text-center py-8" style="color:var(--text2)">Bugun dars yo\'q</div>';}else{let h='<div class="grid gap-4">';for(let d=0;d<6;d++){const ds=schs.filter(sc=>sc.day===d);h+=`<div><div class="font-bold mb-2" style="color:var(--accent)">${DAYS[d]}</div>`;ds.forEach(sc=>{h+=`<div class="stat-card mb-2 flex items-center gap-3"><div class="font-black" style="color:var(--accent)">${minToTime(sc.startMin)}</div><div class="flex-1"><div class="font-bold">${sc.subject}</div><div class="text-sm" style="color:var(--text2)">${sc.teacherName} | ${sc.duration} daq</div></div></div>`;});if(!ds.length)h+='<div class="text-sm" style="color:var(--text2)">Dars yo\'q</div>';h+='</div>';}h+='</div>';document.getElementById('studentSchedContent').innerHTML=h;}}
+
+/* 6. SCHYOTCHIK */
+function loadCounterSettings(){document.getElementById('rateWater').value=D.counterSettings.waterRate||'';document.getElementById('rateElec').value=D.counterSettings.elecRate||'';document.getElementById('rateGas').value=D.counterSettings.gasRate||'';document.getElementById('gasEnabled').checked=D.counterSettings.gasEnabled||false;document.getElementById('gasSettings').style.display=D.counterSettings.gasEnabled?'':'none';document.querySelectorAll('input[name="gasUnit"]').forEach(r=>{if(r.value===D.counterSettings.gasUnit)r.checked=true;});document.getElementById('gasUnitLabel').textContent=D.counterSettings.gasUnit||'kub';}
+function saveCounterSettings(){D.counterSettings.waterRate=parseFloat(document.getElementById('rateWater').value)||0;D.counterSettings.elecRate=parseFloat(document.getElementById('rateElec').value)||0;D.counterSettings.gasRate=parseFloat(document.getElementById('rateGas').value)||0;D.counterSettings.gasEnabled=document.getElementById('gasEnabled').checked;document.getElementById('gasSettings').style.display=D.counterSettings.gasEnabled?'':'none';const ch=document.querySelector('input[name="gasUnit"]:checked');D.counterSettings.gasUnit=ch?ch.value:'kub';document.getElementById('gasUnitLabel').textContent=D.counterSettings.gasUnit;save();}
+let counterType='';
+function onCounterInput(){const v=document.getElementById('counterInput').value.trim().toLowerCase();const dp=document.getElementById('counterTypeDisplay');const ca=document.getElementById('counterCalc');counterType='';if(v==='s'||v.startsWith('suv')){counterType='water';dp.style.display='';dp.innerHTML='<div class="font-bold text-lg" style="color:var(--info)"><i class="fa-solid fa-droplet mr-2"></i>Suv <span class="text-sm" style="color:var(--text2)">(litr)</span></div>';}else if(v.startsWith('svet')||v.startsWith('свет')){counterType='elec';dp.style.display='';dp.innerHTML='<div class="font-bold text-lg" style="color:var(--warning)"><i class="fa-solid fa-lightbulb mr-2"></i>Svet <span class="text-sm" style="color:var(--text2)">(kv)</span></div>';}else if(D.counterSettings.gasEnabled&&(v.startsWith('gaz')||v.startsWith('газ'))){counterType='gas';dp.style.display='';dp.innerHTML=`<div class="font-bold text-lg" style="color:var(--danger)"><i class="fa-solid fa-fire mr-2"></i>Gaz <span class="text-sm" style="color:var(--text2)">(${D.counterSettings.gasUnit})</span></div>`;}else{dp.style.display='none';ca.style.display='none';return;}document.getElementById('counterInput').placeholder=counterType==='water'?'litr':counterType==='elec'?'kv':D.counterSettings.gasUnit;ca.style.display='none';}
+function processCounter(){if(!counterType){toast('Avval turini tanlang','error');return;}const rv=document.getElementById('counterInput').value.trim().toLowerCase();const nv=parseFloat(rv.replace(/[^0-9.]/g,''));if(!nv||nv<=0){toast('Miqdorni kiriting','error');return;}let rate=0,unit='',tn='';if(counterType==='water'){rate=D.counterSettings.waterRate;unit='litr';tn='Suv';}else if(counterType==='elec'){rate=D.counterSettings.elecRate;unit='kv';tn='Svet';}else if(counterType==='gas'){rate=D.counterSettings.gasRate;unit=D.counterSettings.gasUnit;tn='Gaz';}if(rate<=0){toast('Avval narxni kiriting','error');return;}const cost=Math.round(nv*rate);const ca=document.getElementById('counterCalc');if(D.cash.uzs<=0||D.cash.uzs<cost){ca.style.display='';ca.innerHTML=`<div class="text-center"><div class="text-sm" style="color:var(--danger)">Not enough balance</div><div class="text-xl font-black" style="color:var(--danger)">Kassada yetarli mablag' yo'q</div><div class="text-sm" style="color:var(--text2)">Kerak: ${fmtUZS(cost)} | Kassada: ${fmtUZS(D.cash.uzs)}</div></div>`;return;}ca.style.display='';ca.innerHTML=`<div class="text-center"><div class="text-sm" style="color:var(--text2)">${nv} ${unit} =</div><div class="text-2xl font-black" style="color:var(--accent)">${fmtUZS(cost)}</div><div class="text-sm" style="color:var(--text2)">${fmtUSD(toUSD(cost))}</div></div>`;D.cash.uzs-=cost;D.counterReadings.push({id:Date.now(),type:counterType,typeName:tn,unit,value:nv,rate,cost,date:today()});D.expenses.push({id:Date.now()+1,reason:tn+': '+nv+' '+unit,amount:cost,date:today(),type:'counter',isToday:true});save();document.getElementById('counterInput').value='';document.getElementById('counterTypeDisplay').style.display='none';counterType='';renderCounter();toast(tn+': '+fmtUZS(cost)+' kassadan yechildi');}
+function renderCounter(){const td=today();const te=D.expenses.filter(e=>e.type==='counter'&&e.date===td);const oe=D.expenses.filter(e=>e.type==='counter'&&e.date!==td);let h1='';te.forEach(e=>{h1+=`<div class="stat-card flex items-center justify-between"><div><div class="font-bold text-sm">${e.reason}</div><div class="text-xs" style="color:var(--text2)">${e.date}</div></div><div class="text-right"><div class="font-bold" style="color:var(--danger)">${fmtUZS(e.amount)}</div><div class="text-xs" style="color:var(--text2)">${fmtUSD(toUSD(e.amount))}</div></div></div>`;});document.getElementById('counterExpenses').innerHTML=h1||'<div class="text-sm text-center py-4" style="color:var(--text2)">Chiqim yo\'q</div>';let h2='';oe.forEach(e=>{h2+=`<div class="stat-card flex items-center justify-between"><div><div class="font-bold text-sm">${e.reason}</div><div class="text-xs" style="color:var(--text2)">${e.date}</div></div><div class="text-right"><div class="font-bold" style="color:var(--danger)">${fmtUZS(e.amount)}</div><div class="text-xs" style="color:var(--text2)">${fmtUSD(toUSD(e.amount))}</div></div></div>`;});document.getElementById('counterArchive').innerHTML=h2||'<div class="text-sm text-center py-4" style="color:var(--text2)">Arxiv bo\'sh</div>';}
+
+/* 7. RASPISANIYE */
+function showAddSchedule(){const ts=document.getElementById('schTeacher');ts.innerHTML='';D.teachers.forEach(t=>{const o=document.createElement('option');o.value=t.id;o.textContent=t.name+' ('+t.specialty+')';ts.appendChild(o);});const cs=document.getElementById('schClass');cs.innerHTML='';D.classes.forEach(c=>{const o=document.createElement('option');o.value=c.id;o.textContent=c.name;cs.appendChild(o);});const hs=document.getElementById('schHour');hs.innerHTML='';HOURS.forEach(h=>{const o=document.createElement('option');o.value=h;o.textContent=h;hs.appendChild(o);});document.getElementById('addScheduleModal').classList.add('show');}
+function closeAddSchedule(){document.getElementById('addScheduleModal').classList.remove('show');}
+
+/* YAXSHILANGAN: Avtomatik vaqtni hisoblash (8:00+45daq+5tanafus = 8:50) */
+function saveSchedule(){
+  const sub=document.getElementById('schSubject').value.trim();
+  const tId=document.getElementById('schTeacher').value;
+  const cId=document.getElementById('schClass').value;
+  const day=parseInt(document.getElementById('schDay').value);
+  const hour=document.getElementById('schHour').value;
+  const minute=document.getElementById('schMinute').value;
+  const dur=parseInt(document.getElementById('schDuration').value)||45;
+  const brk=parseInt(document.getElementById('schBreak').value)||0;
+  
+  if(!sub){toast('Fan nomini kiriting','error');return;}
+  if(!tId||!cId){toast('Tanlang','error');return;}
+  
+  const t=D.teachers.find(x=>x.id==tId);
+  const c=D.classes.find(x=>x.id==cId);
+  
+  // Foydalanuvchi tanlagan asosiy vaqt (daqiqalarga o'tkazamiz)
+  const baseMin = timeToMin(hour, minute);
+  let startMin = baseMin;
+  
+  // Shu kunga qo'shilgan barcha darslarni olamiz
+  const sameDaySchedules = D.schedules.filter(s => s.day === day);
+  
+  if(sameDaySchedules.length > 0) {
+      // Oxirgi darsning tugash vaqtini topamiz
+      let maxEndTime = 0;
+      sameDaySchedules.forEach(s => {
+          let end = s.startMin + s.duration + (s.breakDur || 0);
+          if(end > maxEndTime) maxEndTime = end;
+      });
+      
+      // Agar foydalanuvchi tanlagan vaqt oxirgi dars tugash vaqtidan oldinroq bo'lsa,
+      // avtomatik oxirgi dars tugagan paytdan boshlab qo'yamiz (Masalan: 8:50 dan)
+      if(baseMin < maxEndTime) {
+          startMin = maxEndTime;
+      }
+  }
+  
+  D.schedules.push({
+      id:Date.now(), subject:sub, teacherId:tId, teacherName:t?t.name:'', 
+      classId:cId, className:c?c.name:'', day, hour, minute, duration:dur, 
+      breakDur:brk, startMin, cancelled:false
+  });
+  
+  save();closeAddSchedule();renderSchedule();
+  toast('Dars qo\'shildi: ' + minToTime(startMin) + ' da boshlanadi');
+}
+
+function renderSchedule(){let h='';HOURS.forEach(hr=>{h+='<tr>';h+=`<td class="p-2 font-bold text-sm text-center" style="background:var(--card);border:1px solid var(--border);color:var(--accent)">${hr}</td>`;for(let d=0;d<6;d++){const ss=D.schedules.filter(s=>{const sh=parseInt(s.hour);const ch=parseInt(hr);return s.day===d&&sh===ch;});h+=`<td class="schedule-cell ${ss.length&&ss[0].cancelled?'cancelled':''}">`;ss.forEach(s=>{h+=`<div class="mb-1 p-2 rounded-lg" style="background:var(--card2);border-left:3px solid ${s.cancelled?'var(--danger)':'var(--accent)'}"><div class="font-bold text-xs">${s.subject} (${s.duration}daq)</div><div class="text-xs" style="color:var(--text2)">${minToTime(s.startMin)}</div><div class="text-xs" style="color:var(--text2)">${s.teacherName}</div><div class="text-xs" style="color:var(--text2)">${s.className}</div>${s.cancelled?'<div class="text-xs" style="color:var(--danger)">Bekor</div>':''}<button class="text-xs mt-1" style="color:var(--danger);background:none;border:none" onclick="deleteSchedule(${s.id})" tabindex="0"><i class="fa-solid fa-trash"></i></button></div>`;});h+='</td>';}h+='</tr>';});document.getElementById('scheduleBody').innerHTML=h;}
+function deleteSchedule(id){D.schedules=D.schedules.filter(s=>s.id!==id);save();renderSchedule();toast('O\'chirildi');}
+
+/* 8. O'QITUVCHILAR */
+function showAddTeacher(){document.getElementById('addTeacherModal').classList.add('show');}
+function closeAddTeacher(){document.getElementById('addTeacherModal').classList.remove('show');['tchName','tchSpec','tchAge','tchBirthYear','tchSalary','tchSalaryDate'].forEach(id=>document.getElementById(id).value='');}
+function saveTeacher(){const name=document.getElementById('tchName').value.trim();const spec=document.getElementById('tchSpec').value.trim();const age=parseInt(document.getElementById('tchAge').value);const by=parseInt(document.getElementById('tchBirthYear').value);const sal=parseInt(document.getElementById('tchSalary').value)||0;const sd=document.getElementById('tchSalaryDate').value;if(!name){toast('Ismni kiriting','error');return;}D.teachers.push({id:D.nextTchId++,name,specialty:spec,age,birthYear:by,salary:sal,salaryDate:sd,salaryPaid:false,salaryPaidDate:''});save();closeAddTeacher();renderTeachers();toast('Qo\'shildi: '+name);}
+function renderTeachers(){let h='';D.teachers.forEach(t=>{const sc=D.schedules.filter(s=>s.teacherId==t.id&&!s.cancelled).length;const payBtn=t.salaryPaid?'<span class="text-xs font-bold px-3 py-1 rounded-lg" style="background:rgba(16,185,129,.15);color:var(--accent)"><i class="fa-solid fa-check mr-1"></i>To\'langan</span>':`<button class="btn btn-accent text-xs" onclick="payTeacherSalary('${t.id}')" tabindex="0"><i class="fa-solid fa-money-bill mr-1"></i>To'lash</button>`;h+=`<div class="stat-card slide-up"><div class="flex items-center gap-4"><div class="w-14 h-14 rounded-full flex items-center justify-center text-xl font-black" style="background:var(--card2);color:var(--accent)">${t.name[0]||''}</div><div class="flex-1"><div class="text-xl font-black">${t.name}</div><div class="text-sm" style="color:var(--text2)">${t.specialty} | Yoshi: ${t.age||'-'} | ${t.birthYear||'-'}</div><div class="text-sm font-bold" style="color:var(--accent)">Oylik: ${fmtUZS(t.salary)} <span class="text-xs" style="color:var(--text2)">(${fmtUSD(toUSD(t.salary))})</span></div><div class="text-sm" style="color:var(--text2)">Sana: ${t.salaryDate||'—'} | Darslar: ${sc}</div></div><div class="flex flex-col gap-2">${payBtn}<button class="btn btn-danger text-xs" onclick="deleteTeacher(${t.id})" tabindex="0"><i class="fa-solid fa-trash"></i></button></div></div></div>`;});document.getElementById('teachersList').innerHTML=h||'<div class="stat-card text-center py-12"><i class="fa-solid fa-chalkboard-user text-5xl mb-4" style="color:var(--text2)"></i><p style="color:var(--text2)">O\'qituvchilar yo\'q</p></div>';}
+function payTeacherSalary(id){const nId='sal_'+id;if(!D.notifRead.includes(nId))D.notifRead.push(nId);save();updateNotifBadge();renderDashboard();setTimeout(()=>{openSalaryPayModal(id);},700);}
+function deleteTeacher(id){D.teachers=D.teachers.filter(t=>t.id!==id);D.schedules=D.schedules.filter(s=>s.teacherId!=id);save();renderTeachers();toast('O\'chirildi');}
+
+/* 9. SOZLAMALAR */
+function setTheme(theme,el){D.theme=theme;document.documentElement.setAttribute('data-theme',theme);save();document.querySelectorAll('.theme-opt').forEach(d=>d.style.borderColor='var(--border)');if(el)el.style.borderColor='var(--accent)';}
+function applyTheme(){document.documentElement.setAttribute('data-theme',D.theme);}
+function setTextColor(c){D.textColor=c;document.documentElement.style.setProperty('--text',c);document.getElementById('textColorLabel').textContent=c;save();}
+function applyTextColor(){if(D.textColor)document.documentElement.style.setProperty('--text',D.textColor);}
+function saveRate(){D.rate=parseFloat(document.getElementById('usdRate').value)||12600;save();toast('Kurs yangilandi');}
+function addStaff(){const n=document.getElementById('staffNameInput').value.trim();const p=document.getElementById('staffPosInput').value.trim();if(!n){toast('Ismni kiriting','error');return;}D.staff.push({id:Date.now(),name:n,position:p});document.getElementById('staffNameInput').value='';document.getElementById('staffPosInput').value='';save();renderSettings();toast('Xodim qo\'shildi');}
+function renderSettings(){document.getElementById('usdRate').value=D.rate;if(D.textColor)document.getElementById('textColorPicker').value=D.textColor;let h='';D.staff.forEach(s=>{h+=`<div class="flex items-center justify-between p-3 rounded-lg" style="background:var(--bg2)"><div><div class="font-bold text-sm">${s.name}</div><div class="text-xs" style="color:var(--text2)">${s.position}</div></div><button class="btn btn-danger text-xs" onclick="deleteStaff(${s.id})" tabindex="0"><i class="fa-solid fa-xmark"></i></button></div>`;});document.getElementById('staffList').innerHTML=h;}
+function deleteStaff(id){D.staff=D.staff.filter(s=>s.id!==id);save();renderSettings();}
+
+function showIdentityCheck(){document.getElementById('identAvatar').textContent=(D.user.name[0]||'')+(D.user.family[0]||'');document.getElementById('identName').textContent=D.user.name+' '+D.user.family;document.getElementById('identityModal').classList.add('show');}
+function closeIdentity(){document.getElementById('identityModal').classList.remove('show');}
+function startChangePassword(){closeIdentity();document.getElementById('oldPassInput').value='';document.getElementById('passYearInput').value='';document.getElementById('newPassInput').value='';document.getElementById('passDots').textContent='•••• ••••';document.getElementById('oldPassInput').type='password';document.getElementById('newPassInput').type='password';const ob=document.getElementById('oldPassInput').parentElement.querySelector('.pass-toggle i');const nb=document.getElementById('newPassInput').parentElement.querySelector('.pass-toggle i');if(ob){ob.className='fa-solid fa-eye';ob.style.color='';}if(nb){nb.className='fa-solid fa-eye';nb.style.color='';}document.getElementById('changePassModal').classList.add('show');}
+function closeChangePass(){document.getElementById('changePassModal').classList.remove('show');}
+function updatePassDots(){const v=document.getElementById('newPassInput').value;document.getElementById('passDots').textContent=(v.substring(0,4).replace(/./g,'•')||'••••')+' '+(v.substring(4,8).replace(/./g,'•')||'••••');}
+function applyChangePassword(){const old=document.getElementById('oldPassInput').value;const year=parseInt(document.getElementById('passYearInput').value);const np=document.getElementById('newPassInput').value;if(old!==D.user.password){toast('Eski parol noto\'g\'ri','error');return;}if(year!==D.user.year){toast('Yil noto\'g\'ri','error');return;}if(np.length<6){toast('Kamida 6 belgi','error');return;}D.user.password=np;save();closeChangePass();toast('Parol o\'zgartirildi');}
+
+function checkDayReset(){const ld=localStorage.getItem('eduLastDate');const td=today();if(ld&&ld!==td){D.payments.forEach(p=>{if(p.isToday)p.isToday=false;});D.expenses.forEach(e=>{if(e.isToday)e.isToday=false;});D.absences.forEach(a=>{if(a.isToday)a.isToday=false;});D.teachers.forEach(t=>{t.salaryPaid=false;});D.notifRead=[];save();}localStorage.setItem('eduLastDate',td);}
+
+checkDayReset();
+initLogin();
+</script>
+</body>
+</html>
